@@ -30,4 +30,38 @@ If a random row has weight $`W`$, there are $`\binom W2`$ faulty pairs. Dividing
 
 The reverse direction uses the same counts. A random sample contains only a fraction of the faulty pairs. Dividing by the pair inclusion probability compensates for the missing ones. Doing that at each order lets us estimate the alternating expansion of parity. High orders receive large weights and a single trial can yield a value outside the probability range. The [sampling proof](../science/sampling.md) explains why both the degree and the number of trials matter.
 
-Finish by comparing the two experiments in M30. With exact probabilities we can reconstruct the missing sign distribution approximately. With finite trials the proven cost concerns the majority rule. The [verification program](../verification/README.md) checks the sample calculation directly by enumerating the possible observed counts.
+With exact observation probabilities, this reconstructs the missing sign distribution approximately for every syndrome decoder. The finite-trial result concerns the majority rule. The [verification program](../verification/README.md) checks the sample calculation by enumerating observed counts.
+
+## 5. Calibrate a noisy comparison
+
+Write $`Y_i=+1`$ for an even number of faults in row $`i`$ and $`Y_i=-1`$ for an odd number. Now arrange the rows in a cycle and compare every pair at distance one, two or three. A detector reports $`Y_iY_j`$ with a possible sign error. Its two flip rates, one for each input sign, are fixed in $`[\rho/2,\rho]`$. Reports are independent given the fault array. The comparisons still leave the overall sign undetermined.
+
+**Try four consecutive rows.** Multiply the true products around the triangle of rows 1, 2 and 3. Each row occurs twice, so the answer is always one. The same holds around rows 1, 2 and 4. Both triangles contain the edge joining rows 1 and 2.
+
+Suppose each true comparison has mean zero. Subtract each report’s mean and let $`c_C`$ be the expected product of these centered reports around a cycle $`C`$. Each detector contributes a factor equal to one minus the sum of its flip rates. This factor is its contrast. Multiplying the two triangle moments counts the shared contrast twice. Dividing by the moment for the outer cycle removes the other four factors.
+
+```math
+d_{12}^2=\frac{c_{123}\,c_{124}}{c_{13241}}.
+```
+
+To check the arithmetic, suppose each triangle gives $`0.9^3`$ and the outer cycle gives $`0.9^4`$. The contrast is $`0.9`$. The two rates sum to $`0.1`$. If the report also has mean zero, each flip rate is $`0.05`$. This illustrates the identity alone. The [four-row derivation](https://github.com/GoGoKo699/Syndrome-Readout-Self-Calibration/blob/main/science/four-row-calibration.md) explains the role of centering. With biased true comparisons, the [joint proof](../science/noisy-comparisons.md) instead fits the frequencies of the six reports together and controls the error averaged over inputs that occur.
+
+## 6. Count the shots needed for majority
+
+After calibration we can add randomness to give every report the same symmetric flip rate $`2\rho`$. To compare consecutive rows, take the direct report and four more votes through their common neighbors. A vote through a neighbor multiplies two reports, so the neighbor’s true sign cancels. Three of the five paths must fail to reverse the majority. The paths share no edges within this vote, giving error probability $`O(\rho^3)`$. Neighboring votes reuse reports. Correcting their joint errors is the step from M25 to M26.
+
+Now take growing integers $`u`$, row length $`r=u^2`$, fault bound $`p=1/u`$ and the smallest odd $`B\ge e^{5u}`$. On each fresh shot we may inspect up to $`6u`$ actual fault labels **in row one only**. We see no logical output. The target is the failure probability of the ideal majority rule,
+
+```math
+L=\Pr\!\left(\sum_i Y_i\lt0\right).
+```
+
+To estimate it within $`1/8`$ with probability at least $`2/3`$, the required number of independent shots for sufficiently small $`\rho\ge0`$ satisfies
+
+```math
+\log N_*=\Theta(u\log u+B\rho^3).
+```
+
+The first term measures the difficulty of learning the absolute sign from a partial row. The second persists even with known detector rates. In the lower-bound example with symmetric rates equal to $`\rho`$, six reports about a hidden row can split three against three. A tie has probability $`20\rho^3(1-\rho)^3`$ and reveals nothing about that row’s sign. M29 explains how many such rows can hide a difference in majority failure.
+
+At $`\rho=B^{-1/4}`$ the second term is $`B^{1/4}`$ and dominates. Under the zero-mean assumption the local correction uses $`O(B)`$ arithmetic and sampling operations per shot, while the required shot count is exponential in $`B^{1/4}`$. See [noisy comparisons](../science/noisy-comparisons.md) for both bounds and the distinction between arithmetic and bit costs.

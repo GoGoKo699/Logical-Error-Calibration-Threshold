@@ -12,8 +12,9 @@ The answer turns on how many sites the monitor can examine within a single row i
 2. [Hidden logical flip](construction.md) gives two channels and a worked example with row length 40. A common random sign changes the logical action while keeping the syndrome fixed.
 3. [Changing parity](interpolation.md) proves the key probability lemma. Truncating the weight distribution and correcting small moments controls all larger fault sets simultaneously.
 4. [Sampling and precision](sampling.md) turns an estimate of the first row's sign into a calibration protocol. The last section proves a lower bound for every adaptive sampling policy in the model.
+5. [Noisy comparisons](noisy-comparisons.md) adds unknown directional readout errors. It proves the shot bound by combining calibration, a correction for correlated votes and two testing examples.
 
-## Which threshold?
+## Which threshold with perfect checks?
 
 Take the smallest odd row count $`B\ge e^{5\lambda}`$, where $`\lambda=rp`$ and $`0\lt p\le1/20`$. The allowed laws are local stochastic at strength $`p`$. The system has $`Br`$ data qubits. A trial provides the syndrome and at most $`m`$ fault labels per row.
 
@@ -43,4 +44,8 @@ Estimating majority failure to within one eighth, with success probability at le
 
 independent trials when $`\lceil6\lambda\rceil\le m=o(r)`$ and $`\lambda\to\infty`$. For instance, take $`r=u^2`$, $`p=1/u`$ and $`m=6u`$ for growing integers $`u`$. Then the exact law is informative but the number of trials grows as $`\exp[\Theta(u\log u)]`$. Reading a whole row would give the failure indicator directly in each trial. The intermediate regime with a fixed fraction of a row inspected lies outside this shot theorem.
 
-All results concern bit flips in one perfect-check interval. Access to a logical test output would change the calibration task. The one-half fidelity example here leaves open the performance of codes designed to handle arbitrary local stochastic noise.
+The bounds above concern bit flips in one perfect-check interval. Access to a logical test output would change the calibration task. The one-half fidelity example here leaves open the performance of codes designed to handle arbitrary local stochastic noise.
+
+## When readout adds a second cost
+
+The [noisy experiment](noisy-comparisons.md) replaces perfect checks with one report per cyclic pair at distances one through three. Only row one can be inspected. With $`6u`$ labels there, the exponent grows by an additional term of order $`B\rho^3`$. The target remains ideal majority failure. The procedure estimates an ensemble probability without reconstructing each shot’s true syndrome.

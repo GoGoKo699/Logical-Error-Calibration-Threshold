@@ -27,3 +27,9 @@ The subset probability bound alone cannot guarantee the independent decompositio
 [Benjamini, Gurel-Gurevich and Peled](https://arxiv.org/abs/1201.3261) use moment methods to study Boolean functions under limited independence. The [row proof](../science/interpolation.md) matches moments of a parity-conditioned weight distribution while controlling every higher probability of simultaneous faults.
 
 [Polyanskiy, Suresh and Wu](https://proceedings.mlr.press/v65/polyanskiy17a.html) analyze population recovery from erased or corrupted coordinates. Their comparison of estimators and hard pairs is useful background for the shot bounds. Our observation includes a complete syndrome, with a fixed inspection budget per row, and the target is one failure probability.
+
+## Noisy comparisons
+
+[Bravyi et al.](https://doi.org/10.1103/PhysRevA.103.042605) mitigate readout errors by signed inversion for product and correlated Markovian response models. Here the independent detectors become dependent after neighboring path votes reuse their reports. The [inverse bound](../science/noisy-comparisons.md) uses a finite dependency graph and keeps simultaneous vote errors. Population recovery estimates individual string probabilities. The event here contains half the sign cube, so a uniform additive guarantee for each string alone would accumulate too much error.
+
+The [four-row calibration theorem](https://github.com/GoGoKo699/Syndrome-Readout-Self-Calibration/blob/23dd51ca56540df0939e8c757087a37e5d054cb0/science/four-row-calibration.md) provides the local detector estimates. This repository supplies the global correction, first-row score and matching obstructions. The original perfect-comparison lower bound uses biased checks and does not directly give the lower bound within the unbiased class.

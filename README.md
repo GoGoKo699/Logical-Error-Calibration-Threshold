@@ -4,7 +4,19 @@ Two quantum memories can produce **exactly the same error syndromes** and agree 
 
 [Scientific account](science/README.md) · [Learning guide](learning/README.md) · [30 milestones](learning/milestones.md) · [Related work](references/README.md) · [Exact checks](verification/README.md)
 
-## The missing sign
+## When the comparisons are noisy
+
+[**Syndrome Readout Self-Calibration**](https://github.com/GoGoKo699/Syndrome-Readout-Self-Calibration) shows how four consecutive rows reveal the directional detector errors. The [noisy comparison theorem](science/noisy-comparisons.md) here determines how many shots it takes to estimate the probability of a negative row majority after that calibration.
+
+Take rows of $`u^2`$ sites, fault bound $`1/u`$, and the least odd $`B\ge e^{5u}`$. Use at most $`6u`$ true labels from row one. Each pair at cyclic distance one through three has one independent detector with fixed unknown flip rates in $`[\rho/2,\rho]`$. For small $`\rho`$, additive error one eighth and success probability two thirds, the minimax cost satisfies
+
+```math
+\log N_*=\Theta(u\log u+B\rho^3).
+```
+
+At $`\rho=B^{-1/4}`$ this takes $`\exp(\Theta(B^{1/4}))`$ shots **even with known rates**. A three-against-three split can hide the sign of a row. The [four-row proof](https://github.com/GoGoKo699/Syndrome-Readout-Self-Calibration/blob/23dd51ca56540df0939e8c757087a37e5d054cb0/science/four-row-calibration.md) gives a direct formula for unbiased comparisons and a weighted guarantee for biased inputs.
+
+## The missing sign with perfect comparisons
 
 A rectangular Shor code compares the parity of bit flips in adjacent rows. The comparisons survive a reversal of every row parity. That reversal changes the logical qubit.
 
@@ -24,7 +36,7 @@ Let $`r`$ be the row length, $`0\lt p\le1/20`$ and $`\lambda=rp`$. Count the num
 
 The [inspection threshold](science/README.md) therefore scales as the expected number of independent faults in one row. The constants in the table are sufficient bounds.
 
-## How many trials?
+## How many trials with perfect checks?
 
 Sample $`m`$ sites uniformly without replacement in one row. Count faulty subsets in the sample and correct for the chance of including each subset. The resulting [parity estimator](science/sampling.md), implemented in [estimate.py](verification/estimate.py), uses the syndrome to estimate majority-decoder failure.
 
@@ -38,7 +50,7 @@ The lower bound allows adaptive inspection of every row. This finite-data statem
 
 ## Scope and reproduction
 
-The [model](science/model.md) allows arbitrary correlations within one interval of bit flips, subject to the stated subset bound. It assumes perfect syndrome measurements, growing check weights and an ideal monitor supplying the selected fault labels. It gives no hardware prescription for obtaining those labels. Direct access to logical test outcomes changes the problem.
+The [original model](science/model.md) allows arbitrary correlations within one interval of bit flips, subject to the stated subset bound. It assumes perfect syndrome measurements, growing check weights and an ideal monitor supplying the selected fault labels. It gives no hardware prescription for obtaining those labels. Direct access to logical test outcomes changes the problem.
 
 Run the [standard-library verification](verification/README.md) from the repository root.
 
@@ -46,7 +58,7 @@ Run the [standard-library verification](verification/README.md) from the reposit
 python3 verification/verify.py
 ```
 
-The checks use integer and rational arithmetic for the worked example, the higher-order probability bounds and the sampling estimator. The [row proof](science/interpolation.md) establishes the general result.
+The checks use integer and rational arithmetic for the worked example, the higher-order probability bounds and the sampling estimator. The [row proof](science/interpolation.md) establishes the general result. For noisy comparisons, run the [additional checks](verification/README.md#noisy-comparisons).
 
 ## Purpose and contact
 
