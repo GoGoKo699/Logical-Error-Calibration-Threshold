@@ -2,6 +2,8 @@
 
 The code stores one qubit using an odd number of rows of length r. Each independent trial has one X error array subject to the local stochastic bound p. The syndrome compares adjacent row parities. The monitor may supply m true fault labels per row. The access model excludes logical outputs.
 
+A separate noisy experiment uses all cyclic comparisons at distances 1–3, just 6u true labels in row one, and independent asymmetric readout given the faults. Its minimax target is ideal majority failure.
+
 ## Scientific routes
 
 - [Overview](README.md) gives the forty-site example and the two asymptotic questions.
@@ -10,6 +12,7 @@ The code stores one qubit using an odd number of rows of length r. Each independ
 - [Construction](science/construction.md) proves indistinguishability of adaptive transcripts and the fidelity gap.
 - [Row lemma](science/interpolation.md) proves positivity, exact low-degree matching and the higher-order inequalities.
 - [Sampling](science/sampling.md) reconstructs parity distributions from exact observations and bounds the shots for fixed majority failure.
+- [Noisy comparisons](science/noisy-comparisons.md) proves the additional B rho^3 cost in log shots and a linear arithmetic implementation for unbiased products at rho = B^(-1/4).
 - [Prior work](references/README.md) and [bibliography](references/references.bib) distinguish independent fault processes from subset bounds.
 
 ## Study and checks
@@ -18,4 +21,4 @@ The code stores one qubit using an odd number of rows of length r. Each independ
 - [Milestones](learning/milestones.md) connect code geometry to the moment and sampling arguments in 30 steps.
 - [Verification](verification/README.md) explains the [exact program](verification/verify.py).
 
-Keep the inspection cap per row, growing check weight and ideal labels explicit. The shot exponent applies to a vanishing inspected fraction, growing rp and the fixed majority rule. Exact transition constants remain open.
+Keep the inspection cap per row, growing check weight and ideal labels explicit. The perfect-check shot exponent applies to a vanishing inspected fraction, growing rp and the fixed majority rule. Exact transition constants remain open.
