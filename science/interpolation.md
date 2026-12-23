@@ -179,7 +179,7 @@ Fix $`k\lt j\le3\lambda`$. The raw moment identity and $`2p(r-j)\ge1.7\lambda`$ 
 
 ```math
 \begin{aligned}
-|\alpha_s(f_j)-m_tB_j|
+|\alpha_s(f_j)-m_t B_j|
 &\le b^{r-j}B_j\\
 &\le e^{-1.7\lambda}B_j .
 \end{aligned}
@@ -236,7 +236,7 @@ e^{-1.7\lambda}+(k+1)e^{-1.942\lambda}
 \lt e^{-1.60\lambda}.
 ```
 
-The tail term therefore dominates both errors and $`\beta(f_j)\le m_tB_j`$. For $`j\gt3\lambda`$ this follows from the support cutoff.
+The tail term therefore dominates both errors and $`\beta(f_j)\le m_t B_j`$. For $`j\gt3\lambda`$ this follows from the support cutoff.
 
 ## From weights to bits
 

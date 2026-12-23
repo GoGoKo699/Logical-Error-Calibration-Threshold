@@ -11,7 +11,7 @@ Use an odd number $`B\ge3`$ of rows of length $`r\ge2`$. In this orientation of 
 - $`X_{i,j}X_{i,j+1}`$ for neighbors in each row,
 - $`Z^{\otimes r}`$ on row $`i`$ times $`Z^{\otimes r}`$ on row $`i+1`$ for adjacent rows.
 
-Every intersection has even size. Each chain of neighbor checks is independent, as can be seen by starting at its left endpoint. The X and Z families give $`B(r-1)+B-1=Br-1`$ independent stabilizers. Their common positive eigenspace encodes one qubit.
+Every intersection between an X check and a Z check has even size. Each chain of neighbor checks is independent, as can be seen by starting at its left endpoint. The X and Z families give $`B(r-1)+B-1=Br-1`$ independent stabilizers. Their common positive eigenspace encodes one qubit.
 
 Consider a classical mixture of Pauli X errors. Denote its binary array by $`X`$, distinguishing it from a Pauli operator by context. Write
 
@@ -32,7 +32,7 @@ For example, a syndrome $`(-1,+1)`$ admits just two sign vectors, $`(+1,-1,-1)`$
 
 ## What a decoder can achieve
 
-Put $`R_1=1`$ and $`R_i=\prod_{j\lt i}S_j`$. Then $`Y_i=Y_1R_i`$. The majority rule guesses
+Put $`R_1=1`$ and $`R_i=\prod_{j\lt i}S_j`$. Then $`Y_i=Y_1 R_i`$. The majority rule guesses
 
 ```math
 h(S)=\mathrm{sign}\Big(\sum_i R_i\Big)
