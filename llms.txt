@@ -1,0 +1,21 @@
+# Logical error calibration threshold
+
+The code stores one qubit using an odd number of rows of length r. Each independent trial has one X error array subject to the local stochastic bound p. The syndrome compares adjacent row parities. The monitor may supply m true fault labels per row. The access model excludes logical outputs.
+
+## Scientific routes
+
+- [Overview](README.md) gives the forty-site example and the two asymptotic questions.
+- [Synthesis](science/README.md) defines ambiguity under an exact observation law and explains the scaling of row count.
+- [Model](science/model.md) specifies the code, logical action, noise, monitor and recovery fidelity.
+- [Construction](science/construction.md) proves indistinguishability of adaptive transcripts and the fidelity gap.
+- [Row lemma](science/interpolation.md) proves positivity, exact low-degree matching and the higher-order inequalities.
+- [Sampling](science/sampling.md) reconstructs parity distributions from exact observations and bounds the shots for fixed majority failure.
+- [Prior work](references/README.md) and [bibliography](references/references.bib) distinguish independent fault processes from subset bounds.
+
+## Study and checks
+
+- [Bridge](learning/README.md) starts from Preskill’s Chapter 7.
+- [Milestones](learning/milestones.md) connect code geometry to the moment and sampling arguments in 30 steps.
+- [Verification](verification/README.md) explains the [exact program](verification/verify.py).
+
+Keep the inspection cap per row, growing check weight and ideal labels explicit. The shot exponent applies to a vanishing inspected fraction, growing rp and the fixed majority rule. Exact transition constants remain open.
